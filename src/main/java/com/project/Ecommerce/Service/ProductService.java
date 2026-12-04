@@ -11,7 +11,7 @@ import java.util.List;
 public interface ProductService {
       void addProducts(ProductDTO productDTO, Long categoryid);
 
-      ProductResponse getAllProducts();
+      ProductResponse getAllProducts(int PageNumber,int PageSize);
 
       ProductResponse FetchProductById(Long categoryId);
 

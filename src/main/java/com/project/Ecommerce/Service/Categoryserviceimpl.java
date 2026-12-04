@@ -20,6 +20,7 @@ import java.util.Optional;
 @Service
 public class Categoryserviceimpl implements CategoryInterface {
 
+    @Autowired
     private final CategoryRepository categoryRepository;
     @Autowired
     private  ModelMapper modelMapper;
@@ -30,8 +31,9 @@ public class Categoryserviceimpl implements CategoryInterface {
         this.categoryRepository = categoryRepository;
     }
 
+
     @Override
-    public CategoryResponse getallCategories(int pagenumber,int pagesize) {
+    public CategoryResponse callCategories(int pagenumber, int pagesize) {
         Pageable pageable= PageRequest.of(pagenumber,pagesize);
         Page<Category> page=categoryRepository.findAll(pageable);
 
