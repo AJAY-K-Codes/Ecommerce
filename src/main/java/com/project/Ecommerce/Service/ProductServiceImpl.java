@@ -11,8 +11,11 @@ import com.project.Ecommerce.Repository.ProductRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.data.domain.Pageable;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -54,9 +57,10 @@ public class ProductServiceImpl  implements ProductService {
     }
 
     @Override
-    public ProductResponse getAllProducts() {
-        List<Product> products = productRepository.findAll();
-        List<ProductDTO> productDTOs = products.stream()
+    public ProductResponse getAllProducts(int pageNumber, int pageSize) {
+        Pageable pageable = PageRequest.of(pageNumber, pageSize);
+        Page<Product> page = productRepository.findAll(pageable);
+        List<ProductDTO> productDTOs = page.stream()
                 .map(product -> {
                     ProductDTO dto = modelMapper.map(product, ProductDTO.class);
 

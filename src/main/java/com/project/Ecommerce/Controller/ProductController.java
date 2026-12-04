@@ -27,8 +27,9 @@ public class ProductController{
     }
 
     @GetMapping("/public/products")
-    public ResponseEntity<ProductResponse> GetAllProducts(){
-        return new ResponseEntity<>(productService.getAllProducts(),HttpStatus.FOUND);
+    public ResponseEntity<ProductResponse> GetAllProducts(@RequestParam(name="PageNumber") int PageNumber,
+                                                          @RequestParam(name = "PageSize") int PageSize){
+        return new ResponseEntity<>(productService.getAllProducts(PageNumber,PageSize),HttpStatus.FOUND);
     }
 
     @GetMapping("/public/{Category_id}/products")

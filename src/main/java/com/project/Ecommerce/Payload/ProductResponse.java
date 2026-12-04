@@ -16,5 +16,4 @@ public class ProductResponse {
 
     List<ProductDTO> content;
 
-    ProductDTO DtoContent;
 }
